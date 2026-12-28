@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
     inputs:
       cmd:
-        description: command to run on the NL sandbox
         required: true
         default: "hostname; uptime"
       host:
@@ -64,10 +63,8 @@ jobs:
           CMD=$(printf '%s' "$CMD_B64" | base64 -d)
           bash -lc "$CMD"
           REMOTE
-          { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; cat /tmp/out.txt | tail -200; } > ops/last.log || true
-          mkdir -p ops && { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/last.log || true
-          git config user.email pally@ritrohub.ir
-          git config user.name pally
+          { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/last.log || true
+          git config user.email pally@ritrohub.ir; git config user.name pally
           git add ops/last.log && git commit -m "ops: last sandbox output" || true
-          git push || true
+          git push -f origin HEAD:ops-log || true
           tail -100 /tmp/out.txt
