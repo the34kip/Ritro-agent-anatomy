@@ -1,7 +1,8 @@
-$ 2026-12-28T21:16:17Z
-CMD: grep -o '"port": *[0-9]*' /usr/local/etc/xray/config.json; grep -o '"listen": *"[^"]*"' /usr/local/etc/xray/config.json; sed -i 's/"port": *28586/"port": 31183/' /usr/local/etc/xray/config.json; grep -o '"port": *[0-9]*' /usr/local/etc/xray/config.json; pkill -f '/usr/local/bin/xray run' || true; sleep 2; pgrep -af '/usr/local/bin/xray run' | head -2
+$ 2026-12-28T21:17:21Z
+CMD: pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
 ---
-"port": 28586
-"listen": "0.0.0.0"
-"port": 31183
-Terminated
+127315 bash -lc pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
+127315 bash -lc pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
+2026/12/28 21:16:14.142181 from 127.0.0.1:53306 accepted tcp:login.live.com:443 [direct]
+2026/12/28 21:16:14.200713 [Info] [4202199011] transport/internet/raw: dialing TCP to tcp:login.live.com:443
+2026/12/28 21:16:14.226739 [Info] [4202199011] proxy/freedom: connection opened to tcp:login.live.com:443, local endpoint 172.17.1.113:56350, remote endpoint 20.190.160.22:443
