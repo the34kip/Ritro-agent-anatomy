@@ -1,9 +1,9 @@
-2026-12-28T21:18:01Z target nl-ams05.altare.global:31183
+2026-12-28T21:20:10Z target nl-ams05.altare.global:31183
 ---
 == nl-ams05.altare.global:31183
 tcp closed/timeout
-40076A41FB7F0000:error:8000006F:system library:BIO_connect:Connection refused:../crypto/bio/bio_sock2.c:183:calling connect()
-40076A41FB7F0000:error:10000067:BIO routines:BIO_connect:connect error:../crypto/bio/bio_sock2.c:185:
+40671274197F0000:error:8000006F:system library:BIO_connect:Connection refused:../crypto/bio/bio_sock2.c:183:calling connect()
+40671274197F0000:error:10000067:BIO routines:BIO_connect:connect error:../crypto/bio/bio_sock2.c:185:
 connect:errno=111
-curl: (7) Failed to connect to nl-ams05.altare.global port 31183 after 152 ms: Could not connect to server
+curl: (7) Failed to connect to nl-ams05.altare.global port 31183 after 157 ms: Could not connect to server
 http_code=000
