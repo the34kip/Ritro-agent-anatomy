@@ -1,0 +1,59 @@
+name: altare
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: command to run on the NL sandbox
+        required: true
+        default: "hostname; uptime"
+      host:
+        required: false
+        default: nl-ams05.altare.global
+      port:
+        required: false
+        default: "28585"
+permissions:
+  contents: read
+jobs:
+  exec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Setup SSH key
+        env:
+          KEY_RAW: ${{ secrets.SSH_ALTARE_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          python3 - <<'PY'
+          import base64, os, re, subprocess, sys
+          raw = (os.environ.get('KEY_RAW') or '').strip()
+          cands = []
+          b = re.sub(r'\s+', '', raw)
+          if b:
+              try:
+                  d = base64.b64decode(b, validate=True)
+                  if b'PRIVATE KEY' in d: cands.append(d)
+              except Exception: pass
+          if 'PRIVATE KEY' in raw: cands.append(raw.encode())
+          if '\\n' in raw: cands.append(raw.replace('\\n', '\n').encode())
+          p = os.path.expanduser('~/.ssh/altare_key')
+          for d in cands:
+              open(p, 'wb').write(d if d.endswith(b'\n') else d + b'\n')
+              os.chmod(p, 0o600)
+              if subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True).returncode == 0:
+                  print('key ok'); sys.exit(0)
+          print('no parseable key'); sys.exit(1)
+          PY
+      - name: Run command
+        env:
+          HOST: ${{ inputs.host }}
+          PORT: ${{ inputs.port }}
+          CMD: ${{ inputs.cmd }}
+        run: |
+          set -e
+          CMD_B64=$(printf '%s' "$CMD" | base64 -w0)
+          ssh -p "$PORT" -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/altare_key root@"$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE'
+          CMD=$(printf '%s' "$CMD_B64" | base64 -d)
+          bash -lc "$CMD"
+          REMOTE
