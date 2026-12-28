@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         required: true
-        default: "nl-ams05.altare.global:28586"
+        default: "nl-ams05.altare.global:31183"
 permissions:
   contents: write
 jobs:
@@ -17,11 +17,14 @@ jobs:
           set +e
           T="${{ inputs.target }}"
           H="${T%:*}"; P="${T#*:}"
-          echo "== $H:$P" > /tmp/out.txt
-          timeout 8 bash -c "echo > /dev/tcp/$H/$P" 2>&1 && echo "tcp open" >> /tmp/out.txt || echo "tcp closed/timeout" >> /tmp/out.txt
-          timeout 8 openssl s_client -connect "$H:$P" -servername www.microsoft.com </dev/null 2>&1 | head -15 >> /tmp/out.txt
-          timeout 8 curl -sS -m 7 -o /dev/null -w "http_code=%{http_code}\n" "http://$H:$P/" >> /tmp/out.txt 2>&1
-          mkdir -p ops && { echo "$(date -u +%FT%TZ) target $T"; echo '---'; cat /tmp/out.txt; } > ops/nettest.log
+          {
+            echo "$ $(date -u +%FT%TZ) target $T"
+            echo "== $H:$P"
+            timeout 8 bash -c "echo > /dev/tcp/$H/$P" 2>&1 && echo "tcp open" || echo "tcp closed/timeout"
+            timeout 8 openssl s_client -connect "$H:$P" -servername www.microsoft.com </dev/null 2>&1 | head -12
+            timeout 8 curl -sS -m 7 -o /dev/null -w "http_code=%{http_code}\n" "http://$H:$P/" 2>&1
+          } > ops/nettest.log 2>&1
           git config user.email pally@ritrohub.ir; git config user.name pally
           git add ops/nettest.log && git commit -m "ops: nettest" || true
-          git push || true
+          git push -f origin HEAD:ops-log || true
+          cat ops/nettest.log
