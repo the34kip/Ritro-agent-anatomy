@@ -1,0 +1,21 @@
+2026-12-28T20:58:14Z target nl-ams05.altare.global:28586
+---
+== nl-ams05.altare.global:28586
+tcp open
+Connecting to 89.38.97.116
+40A7CAB1067F0000:error:0A00010B:SSL routines:tls_validate_record_header:wrong version number:../ssl/record/methods/tlsany_meth.c:77:
+CONNECTED(00000003)
+---
+no peer certificate available
+---
+No client certificate CA names sent
+Negotiated TLS1.3 group: <NULL>
+---
+SSL handshake has read 5 bytes and written 1559 bytes
+Verification: OK
+---
+New, (NONE), Cipher is (NONE)
+Protocol: TLSv1.3
+This TLS version forbids renegotiation.
+curl: (1) Received HTTP/0.9 when not allowed
+http_code=000
