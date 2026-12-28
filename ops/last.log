@@ -1,8 +1,11 @@
-$ 2026-12-28T21:17:21Z
-CMD: pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
+$ 2026-12-28T21:18:31Z
+CMD: ps aux | grep -v grep | grep xray | head -5; echo ---; nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 < /dev/null & sleep 3; ps aux | grep -v grep | grep xray | head -5; tail -5 /var/log/xray.log
 ---
-127315 bash -lc pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
-127315 bash -lc pgrep -af 'xray' | head -5; if ! pgrep -f '/usr/local/bin/[x]ray run' >/dev/null; then nohup setsid bash -c 'while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done' >/dev/null 2>&1 & sleep 2; fi; sleep 2; pgrep -af 'xray' | head -5; tail -3 /var/log/xray.log
-2026/12/28 21:16:14.142181 from 127.0.0.1:53306 accepted tcp:login.live.com:443 [direct]
-2026/12/28 21:16:14.200713 [Info] [4202199011] transport/internet/raw: dialing TCP to tcp:login.live.com:443
-2026/12/28 21:16:14.226739 [Info] [4202199011] proxy/freedom: connection opened to tcp:login.live.com:443, local endpoint 172.17.1.113:56350, remote endpoint 20.190.160.22:443
+---
+ubuntu    127399  0.9  0.0   4768  3624 ?        Ss   21:18   0:00 bash -c while true; do /usr/local/bin/xray run -config /usr/local/etc/xray/config.json >>/var/log/xray.log 2>&1; sleep 5; done
+ubuntu    127401 11.8  0.0 1296644 39540 ?       Sl   21:18   0:00 /usr/local/bin/xray run -config /usr/local/etc/xray/config.json
+2026/12/28 21:18:28.196129 [Warning] infra/conf: REALITY: Choosing "www.microsoft.com" as the target will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 21:18:28.197040 [Warning] infra/conf: REALITY: Listening on non-443 ports will increase the likelihood of your server's IP being blocked by the GFW
+2026/12/28 21:18:28.199301 [Warning] common/errors: This feature "blackhole" outbound is deprecated, will be removed soon and being migrated to "freedom" outbound with a blocking "firewall" rule. Please update your config(s) according to release note and documentation before removal.
+2026/12/28 21:18:28.206411 [Info] transport/internet/raw: listening tcp on 0.0.0.0:31183
+2026/12/28 21:18:28.207450 [Warning] core: Xray 26.12.22 started
