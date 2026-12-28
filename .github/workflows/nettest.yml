@@ -1,0 +1,27 @@
+name: nettest
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        required: true
+        default: "nl-ams05.altare.global:28586"
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          set +e
+          T="${{ inputs.target }}"
+          H="${T%:*}"; P="${T#*:}"
+          echo "== $H:$P" > /tmp/out.txt
+          timeout 8 bash -c "echo > /dev/tcp/$H/$P" 2>&1 && echo "tcp open" >> /tmp/out.txt || echo "tcp closed/timeout" >> /tmp/out.txt
+          timeout 8 openssl s_client -connect "$H:$P" -servername www.microsoft.com </dev/null 2>&1 | head -15 >> /tmp/out.txt
+          timeout 8 curl -sS -m 7 -o /dev/null -w "http_code=%{http_code}\n" "http://$H:$P/" >> /tmp/out.txt 2>&1
+          mkdir -p ops && { echo "$(date -u +%FT%TZ) target $T"; echo '---'; cat /tmp/out.txt; } > ops/nettest.log
+          git config user.email pally@ritrohub.ir; git config user.name pally
+          git add ops/nettest.log && git commit -m "ops: nettest" || true
+          git push || true
