@@ -1,12 +1,7 @@
-$ 2026-12-28T20:41:34Z
-CMD: uname -r; cat /proc/sys/net/ipv4/tcp_available_congestion_control; sysctl -w net.core.rmem_max=33554432 2>&1; sysctl -w net.ipv4.tcp_congestion_control=bbr 2>&1; cat /proc/sys/net/core/rmem_max /proc/sys/net/ipv4/tcp_congestion_control; ls /lib/modules/$(uname -r)/kernel/net/ipv4/ 2>/dev/null | grep -c bbr; ip link show | head -8
+$ 2026-12-28T21:16:17Z
+CMD: grep -o '"port": *[0-9]*' /usr/local/etc/xray/config.json; grep -o '"listen": *"[^"]*"' /usr/local/etc/xray/config.json; sed -i 's/"port": *28586/"port": 31183/' /usr/local/etc/xray/config.json; grep -o '"port": *[0-9]*' /usr/local/etc/xray/config.json; pkill -f '/usr/local/bin/xray run' || true; sleep 2; pgrep -af '/usr/local/bin/xray run' | head -2
 ---
-6.12.122+deb13-amd64
-reno cubic
-sysctl: setting key "net.core.rmem_max": Operation not permitted
-sysctl: setting key "net.ipv4.tcp_congestion_control", ignoring: Read-only file system
-net.ipv4.tcp_congestion_control = bbr
-212992
-cubic
-0
-bash: line 1: ip: command not found
+"port": 28586
+"listen": "0.0.0.0"
+"port": 31183
+Terminated
