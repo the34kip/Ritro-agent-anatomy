@@ -13,12 +13,13 @@ on:
         required: false
         default: "28585"
 permissions:
-  contents: read
+  contents: write
 jobs:
   exec:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
       - name: Setup SSH key
         env:
           KEY_RAW: ${{ secrets.SSH_ALTARE_KEY }}
@@ -26,7 +27,7 @@ jobs:
           set -e
           mkdir -p ~/.ssh
           python3 - <<'PY'
-          import base64, os, re, subprocess, sys
+          import base64, os, subprocess, sys
           raw = (os.environ.get('KEY_RAW') or '').strip().strip('"').strip("'").strip('`')
           raw = raw.replace('\r\n', '\n').replace('\r', '\n')
           if '\\n' in raw and '\n' not in raw:
@@ -47,11 +48,9 @@ jobs:
           for d in cands:
               open(p, 'wb').write(d)
               os.chmod(p, 0o600)
-              r = subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True)
-              if r.returncode == 0:
+              if subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True).returncode == 0:
                   print('key ok'); sys.exit(0)
-          print('no parseable key; len=', len(raw), 'has_header=', 'PRIVATE KEY' in raw)
-          sys.exit(1)
+          print('no parseable key'); sys.exit(1)
           PY
       - name: Run command
         env:
@@ -61,7 +60,14 @@ jobs:
         run: |
           set -e
           CMD_B64=$(printf '%s' "$CMD" | base64 -w0)
-          ssh -p "$PORT" -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/altare_key root@"$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE'
+          ssh -p "$PORT" -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/altare_key root@"$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE' > /tmp/out.txt 2>&1 || true
           CMD=$(printf '%s' "$CMD_B64" | base64 -d)
           bash -lc "$CMD"
           REMOTE
+          { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; cat /tmp/out.txt | tail -200; } > ops/last.log || true
+          mkdir -p ops && { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/last.log || true
+          git config user.email pally@ritrohub.ir
+          git config user.name pally
+          git add ops/last.log && git commit -m "ops: last sandbox output" || true
+          git push || true
+          tail -100 /tmp/out.txt
