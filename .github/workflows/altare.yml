@@ -27,23 +27,31 @@ jobs:
           mkdir -p ~/.ssh
           python3 - <<'PY'
           import base64, os, re, subprocess, sys
-          raw = (os.environ.get('KEY_RAW') or '').strip()
+          raw = (os.environ.get('KEY_RAW') or '').strip().strip('"').strip("'").strip('`')
+          raw = raw.replace('\r\n', '\n').replace('\r', '\n')
+          if '\\n' in raw and '\n' not in raw:
+              raw = raw.replace('\\n', '\n')
           cands = []
-          b = re.sub(r'\s+', '', raw)
-          if b:
+          if 'PRIVATE KEY' in raw:
+              cands.append((raw if raw.endswith('\n') else raw + '\n').encode())
+          body = ''.join(raw.split())
+          if body and 'PRIVATE KEY' not in body:
+              wrapped = '-----BEGIN OPENSSH PRIVATE KEY-----\n' + '\n'.join(body[i:i+70] for i in range(0, len(body), 70)) + '\n-----END OPENSSH PRIVATE KEY-----\n'
+              cands.append(wrapped.encode())
+          else:
               try:
-                  d = base64.b64decode(b, validate=True)
+                  d = base64.b64decode(body, validate=True)
                   if b'PRIVATE KEY' in d: cands.append(d)
               except Exception: pass
-          if 'PRIVATE KEY' in raw: cands.append(raw.encode())
-          if '\\n' in raw: cands.append(raw.replace('\\n', '\n').encode())
           p = os.path.expanduser('~/.ssh/altare_key')
           for d in cands:
-              open(p, 'wb').write(d if d.endswith(b'\n') else d + b'\n')
+              open(p, 'wb').write(d)
               os.chmod(p, 0o600)
-              if subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True).returncode == 0:
+              r = subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True)
+              if r.returncode == 0:
                   print('key ok'); sys.exit(0)
-          print('no parseable key'); sys.exit(1)
+          print('no parseable key; len=', len(raw), 'has_header=', 'PRIVATE KEY' in raw)
+          sys.exit(1)
           PY
       - name: Run command
         env:
