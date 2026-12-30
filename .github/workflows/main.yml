@@ -28,10 +28,6 @@ jobs:
           cands = []
           if 'PRIVATE KEY' in raw:
               cands.append((raw if raw.endswith('\n') else raw + '\n').encode())
-          body = ''.join(raw.split())
-          if body and 'PRIVATE KEY' not in body:
-              wrapped = '-----BEGIN OPENSSH PRIVATE KEY-----\n' + '\n'.join(body[i:i+70] for i in range(0, len(body), 70)) + '\n-----END OPENSSH PRIVATE KEY-----\n'
-              cands.append(wrapped.encode())
           p = os.path.expanduser('~/.ssh/main_key')
           for d in cands:
               open(p, 'wb').write(d)
@@ -52,8 +48,8 @@ jobs:
           CMD=$(printf '%s' "$CMD_B64" | base64 -d)
           bash -lc "$CMD"
           REMOTE
-          { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/main.log || true
+          mkdir -p ops; { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/main.log || true
           git config user.email pally@ritrohub.ir; git config user.name pally
           git add ops/main.log && git commit -m "ops: last main output" || true
-          git push -f origin HEAD:ops-log || true
+          git push -f origin HEAD:ops-main || true
           tail -100 /tmp/out.txt
