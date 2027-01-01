@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | پنل کاربری</title>
+<meta name="description" content="پنل کاربری ریترو: پروفایل، بازی‌های من، درخواست‌ها و تنظیمات">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <svg class="logo-mark" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true"><path fill="#eaeaea" d="M0 0h3v1H0zM0 1h1v1H0zM3 1h1v1H3zM0 2h3v1H0zM0 3h1v1H0zM2 3h1v1H2zM0 4h1v1H0zM3 4h1v1H3z"/></svg>
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور</a>
+      <a href="panel.html" class="active">پنل کاربری</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-head">
+    <h1>پنل کاربری</h1>
+    <p>پروفایل، بازی‌های من، درخواست‌ها و تنظیمات؛ همه در یک جا.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="panel-layout">
+      <aside class="sidebar">
+        <div class="user-box">
+          <div class="avatar">R</div>
+          <div><div class="user-name">کاربر نمونه</div><div class="user-handle">@sample_user</div></div>
+        </div>
+        <nav class="side-nav" aria-label="بخش‌های پنل">
+          <a class="side-link is-active" href="#profile" data-tab="profile">پروفایل</a>
+          <a class="side-link" href="#games" data-tab="games">بازی‌های من</a>
+          <a class="side-link" href="#posts" data-tab="posts">درخواست‌های من</a>
+          <a class="side-link" href="#settings" data-tab="settings">تنظیمات</a>
+        </nav>
+      </aside>
+
+      <div>
+        <p class="demo-note">این صفحهٔ نمونه با داده آزمایشی است؛ هنوز به سرور وصل نیست و تغییرات ذخیره نمی‌شود.</p>
+
+        <section class="panel-section is-active" id="tab-profile">
+          <div class="panel-card">
+            <h2>پروفایل</h2>
+            <dl class="kv">
+              <dt>نام نمایشی</dt><dd>کاربر نمونه</dd>
+              <dt>نام کاربری</dt><dd>@sample_user</dd>
+              <dt>نقش</dt><dd>بازی‌ساز</dd>
+              <dt>تاریخ عضویت</dt><dd>آذر ۱۴۰۵</dd>
+              <dt>معرفی کوتاه</dt><dd>سازندهٔ بازی‌های پیکسلی و دنبال هم‌تیمی برای مرحلهٔ بعد.</dd>
+            </dl>
+          </div>
+          <div class="panel-card">
+            <h2>فعالیت</h2>
+            <div class="list-row"><span class="row-title">سایه‌های کاسپین</span><span class="row-meta">آخرین به‌روزرسانی: ۲ روز پیش</span></div>
+            <div class="list-row"><span class="row-title">درخواست هم‌تیمی</span><span class="row-meta">۱ درخواست باز</span></div>
+            <div class="list-row"><span class="row-title">نظرات</span><span class="row-meta">۱۲ نظر</span></div>
+          </div>
+        </section>
+
+        <section class="panel-section" id="tab-games">
+          <div class="panel-card">
+            <h2>بازی‌های من</h2>
+            <div class="list-row"><span class="row-title">سایه‌های کاسپین</span><span class="row-meta">در حال ساخت · ۲.۴ هزار بازدید</span></div>
+            <div class="list-row"><span class="row-title">پیکسل‌راه</span><span class="row-meta">دمو · ۸۷۰ بازدید</span></div>
+            <div class="list-row"><span class="row-title">ربات کوچک</span><span class="row-meta">منتشر شده · ۱.۹ هزار بازدید</span></div>
+            <p class="form-note">فرم انتشار بازی هنوز ساخته نشده؛ در گام بعدی به بک‌اند وصل می‌شود.</p>
+          </div>
+        </section>
+
+        <section class="panel-section" id="tab-posts">
+          <div class="panel-card">
+            <h2>درخواست‌های من</h2>
+            <div class="list-row"><span class="row-title">سایه‌های کاسپین — آرتیست</span><span class="row-meta">باز · ۲ روز پیش</span></div>
+            <div class="list-row"><span class="row-title">ققنوس ۸۳ — موزیسین</span><span class="row-meta">باز · ۴ روز پیش</span></div>
+            <p class="form-note">برای ثبت درخواست جدید به صفحهٔ <a href="team.html#team-form" style="color:#eaeaea;border-bottom:1px solid #555">دنبال تیم</a> برو.</p>
+          </div>
+        </section>
+
+        <section class="panel-section" id="tab-settings">
+          <div class="panel-card">
+            <h2>تنظیمات</h2>
+            <form id="panel-settings-form" novalidate>
+              <div class="form-grid">
+                <label class="field"><span>نام نمایشی</span><input type="text" name="display_name" value="کاربر نمونه"></label>
+                <label class="field"><span>نام کاربری</span><input type="text" name="username" value="sample_user" dir="ltr"></label>
+                <label class="field full"><span>معرفی کوتاه</span><textarea name="bio">سازندهٔ بازی‌های پیکسلی و دنبال هم‌تیمی برای مرحلهٔ بعد.</textarea></label>
+              </div>
+              <div style="margin-top:14px">
+                <label class="check"><input type="checkbox" checked> نمایش پروفایل در صفحهٔ دنبال تیم</label>
+                <label class="check"><input type="checkbox"> اطلاع‌رسانی ایمیلی</label>
+                <label class="check"><input type="checkbox" checked> پیام خصوصی فعال باشد</label>
+              </div>
+              <div style="margin-top:14px"><button class="btn btn-light" type="submit">ذخیره تغییرات</button></div>
+              <p class="form-msg" id="panel-settings-msg" role="status"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور ماینکرفت</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="panel.html#games">بازی‌های من</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span class="footer-by">TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
