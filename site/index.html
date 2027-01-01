@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | خانه</title>
+<meta name="description" content="ریترو، پلتفرم انتشار بازی‌های ایندی ایران و پیدا کردن هم‌تیمی برای ساخت بازی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <svg class="logo-mark" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true"><path fill="#eaeaea" d="M0 0h3v1H0zM0 1h1v1H0zM3 1h1v1H3zM0 2h3v1H0zM0 3h1v1H0zM2 3h1v1H2zM0 4h1v1H0zM3 4h1v1H3z"/></svg>
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html" class="active">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور</a>
+      <a href="panel.html">پنل کاربری</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="slider" data-slider aria-label="بازی‌های ویژه">
+      <div class="slides">
+        <article class="slide is-active" style="background-image:url('assets/covers/cover-1.svg')">
+          <div class="slide-content">
+            <span class="kicker">ویترین هفته</span>
+            <h1>سایه‌های کاسپین</h1>
+            <div class="slide-meta">اکشن ماجراجویی · در حال ساخت · ۱۴۰۵</div>
+            <p>ماجراجویی پیکسلی در سواحل شمال؛ تیم سه نفره برای طراحی مرحله و آرتیست جا دارد.</p>
+            <div class="slide-actions">
+              <a class="btn btn-light" href="games.html?q=سایه‌های کاسپین">مشاهده بازی</a>
+              <a class="btn btn-ghost" href="team.html">دنبال هم‌تیمی</a>
+            </div>
+          </div>
+        </article>
+        <article class="slide" style="background-image:url('assets/covers/cover-3.svg')">
+          <div class="slide-content">
+            <span class="kicker">در حال ساخت</span>
+            <h1>شب‌های تهران</h1>
+            <div class="slide-meta">ماجراجویی روایی · در حال ساخت · ۱۴۰۵</div>
+            <p>داستان یک شب طولانی در تهران؛ برنامه‌نویس Godot و نویسنده لازم دارد.</p>
+            <div class="slide-actions">
+              <a class="btn btn-light" href="games.html?q=شب‌های تهران">مشاهده بازی</a>
+              <a class="btn btn-ghost" href="team.html">درخواست‌های تیم</a>
+            </div>
+          </div>
+        </article>
+        <article class="slide" style="background-image:url('assets/covers/cover-6.svg')">
+          <div class="slide-content">
+            <span class="kicker">منتشر شده</span>
+            <h1>جزیره مرجان</h1>
+            <div class="slide-meta">بقا · منتشر شده · ۱۴۰۳</div>
+            <p>از صفر روی یک جزیره شروع کن، بساز، شکار کن و زنده بمان.</p>
+            <div class="slide-actions">
+              <a class="btn btn-light" href="games.html?q=جزیره مرجان">مشاهده بازی</a>
+              <a class="btn btn-ghost" href="server.html">سرور ماینکرفت</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="slider-controls">
+        <button type="button" class="slider-btn" data-slide-prev aria-label="اسلاید قبلی">›</button>
+        <button type="button" class="slider-btn" data-slide-next aria-label="اسلاید بعدی">‹</button>
+        <button type="button" class="slider-dot is-active" aria-label="اسلاید ۱"></button>
+        <button type="button" class="slider-dot" aria-label="اسلاید ۲"></button>
+        <button type="button" class="slider-dot" aria-label="اسلاید ۳"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>ویترین هفته</h2>
+      <a class="more" href="games.html">همه بازی‌ها</a>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" href="games.html?q=راز کویر">
+        <div class="cover"><img src="assets/covers/cover-2.svg" alt="کاور بازی راز کویر" loading="lazy"><span class="cover-status">منتشر شده</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">راز کویر</span><span class="rating">۴.۸</span></div><div class="card-meta">پازل</div></div>
+      </a>
+      <a class="card" href="games.html?q=باغ پنهان">
+        <div class="cover"><img src="assets/covers/cover-5.svg" alt="کاور بازی باغ پنهان" loading="lazy"><span class="cover-status">منتشر شده</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">باغ پنهان</span><span class="rating">۴.۵</span></div><div class="card-meta">مدیریتی</div></div>
+      </a>
+      <a class="card" href="games.html?q=جزیره مرجان">
+        <div class="cover"><img src="assets/covers/cover-6.svg" alt="کاور بازی جزیره مرجان" loading="lazy"><span class="cover-status">منتشر شده</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">جزیره مرجان</span><span class="rating">۴.۷</span></div><div class="card-meta">بقا</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>جدیدترین بازی‌ها</h2>
+      <a class="more" href="games.html">همه بازی‌ها</a>
+    </div>
+    <div class="grid grid-4">
+      <a class="card" href="games.html?q=پیکسل‌راه">
+        <div class="cover"><img src="assets/covers/cover-4.svg" alt="کاور بازی پیکسل‌راه" loading="lazy"><span class="cover-status">دمو</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">پیکسل‌راه</span><span class="rating">۴.۲</span></div><div class="card-meta">پلتفرمر</div></div>
+      </a>
+      <a class="card" href="games.html?q=زاگرس">
+        <div class="cover"><img src="assets/covers/cover-8.svg" alt="کاور بازی زاگرس" loading="lazy"><span class="cover-status">در حال ساخت</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">زاگرس</span><span class="rating">۴.۰</span></div><div class="card-meta">استراتژی</div></div>
+      </a>
+      <a class="card" href="games.html?q=ققنوس ۸۳">
+        <div class="cover"><img src="assets/covers/cover-3.svg" alt="کاور بازی ققنوس ۸۳" loading="lazy"><span class="cover-status">در حال ساخت</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">ققنوس ۸۳</span><span class="rating">۴.۱</span></div><div class="card-meta">شوتر</div></div>
+      </a>
+      <a class="card" href="games.html?q=جنگل گمشده">
+        <div class="cover"><img src="assets/covers/cover-5.svg" alt="کاور بازی جنگل گمشده" loading="lazy"><span class="cover-status">دمو</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">جنگل گمشده</span><span class="rating">۳.۹</span></div><div class="card-meta">ماجراجویی</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>محبوب‌ترین‌ها</h2>
+      <a class="more" href="games.html">همه بازی‌ها</a>
+    </div>
+    <div class="grid grid-4">
+      <a class="card" href="games.html?q=سایه‌های کاسپین">
+        <div class="cover"><img src="assets/covers/cover-1.svg" alt="کاور بازی سایه‌های کاسپین" loading="lazy"><span class="cover-status">در حال ساخت</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">سایه‌های کاسپین</span><span class="rating">۴.۶</span></div><div class="card-meta">اکشن ماجراجویی</div></div>
+      </a>
+      <a class="card" href="games.html?q=کافه نیمه‌شب">
+        <div class="cover"><img src="assets/covers/cover-7.svg" alt="کاور بازی کافه نیمه‌شب" loading="lazy"><span class="cover-status">منتشر شده</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">کافه نیمه‌شب</span><span class="rating">۴.۳</span></div><div class="card-meta">شبیه‌سازی</div></div>
+      </a>
+      <a class="card" href="games.html?q=ربات کوچک">
+        <div class="cover"><img src="assets/covers/cover-4.svg" alt="کاور بازی ربات کوچک" loading="lazy"><span class="cover-status">منتشر شده</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">ربات کوچک</span><span class="rating">۴.۴</span></div><div class="card-meta">پازل</div></div>
+      </a>
+      <a class="card" href="games.html?q=برج خاموش">
+        <div class="cover"><img src="assets/covers/cover-7.svg" alt="کاور بازی برج خاموش" loading="lazy"><span class="cover-status">به‌زودی</span></div>
+        <div class="card-body"><div class="card-top"><span class="card-title">برج خاموش</span><span class="rating">—</span></div><div class="card-meta">پازل</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="banner">
+      <div>
+        <h3>بازی ایرانی خودت رو منتشر کن</h3>
+        <p>صفحهٔ بازی، کاور، توضیحات و لینک دانلود؛ همه از پنل کاربری. اگر برای ساخت بازی هم‌تیمی کم داری، از بخش «دنبال تیم» شروع کن.</p>
+      </div>
+      <a class="btn btn-light" href="panel.html">ورود به پنل کاربری</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>اخبار و رویدادها</h2>
+      <a class="more" href="games.html">بازی‌های تازه</a>
+    </div>
+    <div class="news">
+      <article class="news-item">
+        <div class="news-thumb"><img src="assets/covers/cover-1.svg" alt="تصویر خبر رویداد بازی‌سازی" loading="lazy"></div>
+        <div>
+          <div class="news-title">فراخوان شرکت در رویداد بازی‌سازی پیکسلی</div>
+          <div class="news-date">۱۰ دی ۱۴۰۵</div>
+          <div class="news-text">ثبت‌نام تیم‌ها برای رویداد ۴۸ ساعته باز شد؛ هر تیم تا چهار نفر.</div>
+        </div>
+      </article>
+      <article class="news-item">
+        <div class="news-thumb"><img src="assets/covers/cover-2.svg" alt="تصویر خبر دموی راز کویر" loading="lazy"></div>
+        <div>
+          <div class="news-title">دموی راز کویر منتشر شد</div>
+          <div class="news-date">۵ دی ۱۴۰۵</div>
+          <div class="news-text">سه مرحلهٔ اول با صداگذاری تازه در دسترس است.</div>
+        </div>
+      </article>
+      <article class="news-item">
+        <div class="news-thumb"><img src="assets/covers/cover-6.svg" alt="تصویر خبر جزیره مرجان" loading="lazy"></div>
+        <div>
+          <div class="news-title">گفت‌وگو با سازندگان جزیره مرجان</div>
+          <div class="news-date">۲۸ آذر ۱۴۰۵</div>
+          <div class="news-text">از ایده تا انتشار: مسیر دو سالهٔ یک تیم سه نفره.</div>
+        </div>
+      </article>
+      <article class="news-item">
+        <div class="news-thumb"><img src="assets/covers/cover-4.svg" alt="تصویر خبر سرور ماینکرفت" loading="lazy"></div>
+        <div>
+          <div class="news-title">به‌روزرسانی سرور ماینکرفت</div>
+          <div class="news-date">۲۰ آذر ۱۴۰۵</div>
+          <div class="news-text">پلاگین‌های خانه و بازار بین بازیکنان اضافه شد؛ نسخهٔ سرور 1.21.11 است.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="tiles">
+      <a class="tile" href="team.html">
+        <div class="tile-icon">۰۱</div>
+        <h3>دنبال هم‌تیمی</h3>
+        <p>درخواست‌ها و نقش‌های مورد نیاز بازی‌ها</p>
+      </a>
+      <a class="tile" href="server.html">
+        <div class="tile-icon">۰۲</div>
+        <h3>سرور ماینکرفت</h3>
+        <p>آدرس، راهنمای ورود و دستورها</p>
+      </a>
+      <a class="tile" href="panel.html">
+        <div class="tile-icon">۰۳</div>
+        <h3>پنل کاربری</h3>
+        <p>پروفایل، بازی‌های من و تنظیمات</p>
+      </a>
+      <a class="tile" href="panel.html#games">
+        <div class="tile-icon">۰۴</div>
+        <h3>بازی‌های من</h3>
+        <p>وضعیت انتشار بازی‌هایت در پنل</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور ماینکرفت</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="panel.html#games">بازی‌های من</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span class="footer-by">TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
