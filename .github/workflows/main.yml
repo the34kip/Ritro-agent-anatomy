@@ -25,9 +25,19 @@ jobs:
           raw = raw.replace('\r\n', '\n').replace('\r', '\n')
           if '\\n' in raw and '\n' not in raw:
               raw = raw.replace('\\n', '\n')
+          print('key meta: len=%d marker=%s lines=%d' % (len(raw), 'PRIVATE KEY' in raw, raw.count('\n')))
           cands = []
           if 'PRIVATE KEY' in raw:
               cands.append((raw if raw.endswith('\n') else raw + '\n').encode())
+          body = ''.join(raw.split())
+          if body and 'PRIVATE KEY' not in body:
+              wrapped = '-----BEGIN OPENSSH PRIVATE KEY-----\n' + '\n'.join(body[i:i+70] for i in range(0, len(body), 70)) + '\n-----END OPENSSH PRIVATE KEY-----\n'
+              cands.append(wrapped.encode())
+          if 'PRIVATE KEY' not in body:
+              try:
+                  d = base64.b64decode(body, validate=True)
+                  if b'PRIVATE KEY' in d: cands.append(d)
+              except Exception: pass
           p = os.path.expanduser('~/.ssh/main_key')
           for d in cands:
               open(p, 'wb').write(d)
