@@ -5,6 +5,9 @@ on:
       cmd:
         required: true
         default: "hostname; uptime"
+      upload:
+        required: false
+        default: "0"
 permissions:
   contents: write
 jobs:
@@ -52,21 +55,22 @@ jobs:
           USER: ${{ secrets.SSH_USER }}
           CMD: ${{ inputs.cmd }}
           SHA: ${{ github.sha }}
+          UPLOAD: ${{ inputs.upload }}
         run: |
           set -e
-          if [ -d site ]; then
+          if [ "$UPLOAD" = "1" ] && [ -d site ]; then
             tar czf /tmp/ritro-site.tgz site
             echo "$SHA" > /tmp/ritro-site.sha
-            scp -P 22 -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key /tmp/ritro-site.tgz /tmp/ritro-site.sha "$USER@$HOST:/root/" || echo "scp upload failed"
-            echo "uploaded site snapshot $SHA"
+            timeout 40 scp -P 22 -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key /tmp/ritro-site.tgz /tmp/ritro-site.sha "$USER@$HOST:/root/" || echo "scp upload failed"
+            echo "upload done for $SHA"
           fi
           CMD_B64=$(printf '%s' "$CMD" | base64 -w0)
-          ssh -p 22 -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key "$USER@$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE' > /tmp/out.txt 2>&1 || true
+          timeout 150 ssh -p 22 -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key "$USER@$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE' > /tmp/out.txt 2>&1 || echo "ssh rc=$?"
           CMD=$(printf '%s' "$CMD_B64" | base64 -d)
           bash -lc "$CMD"
           REMOTE
           mkdir -p ops; { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -200 /tmp/out.txt; } > ops/main.log || true
           git config user.email pally@ritrohub.ir; git config user.name pally
           git add ops/main.log && git commit -m "ops: last main output" || true
-          git push -f origin HEAD:ops-main || true
+          timeout 30 git push -f origin HEAD:ops-main || true
           tail -100 /tmp/out.txt
