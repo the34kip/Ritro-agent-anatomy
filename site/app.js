@@ -65,11 +65,13 @@
 
   /* ---------- card markup ---------- */
   function cardHtml(g) {
-    var statusCls = 'status-' + (g.seller ? (g.status === 'paused' ? 'coming' : 'demo') : g.status);
+    var pausedSeller = g.seller && g.status === 'paused';
+    var statusCls = 'status-' + (g.seller ? (pausedSeller ? 'coming' : 'demo') : g.status);
     var cta = inLibrary(g.id) ? 'در کتابخانه' :
+      pausedSeller ? 'فروش متوقف' :
       (g.status === 'released' ? (g.price > 0 ? 'خرید' : 'دانلود') :
       g.status === 'demo' ? 'دمو' : g.status === 'coming' ? 'اطلاع بده' : g.seller ? 'خرید' : 'پیش‌فروش');
-    var filterStatus = g.status === 'paused' ? 'coming' : (g.seller ? 'released' : g.status);
+    var filterStatus = g.seller ? (pausedSeller ? 'paused' : 'released') : g.status;
     return '<a class="card" href="game.html?id=' + encodeURIComponent(g.id) + '" data-game data-title="' + esc(g.title) +
       '" data-genre="' + esc(g.genre) + '" data-status="' + esc(filterStatus) + '">' +
       '<div class="cover"><img src="' + esc(g.cover) + '" alt="کاور بازی ' + esc(g.title) + '" loading="lazy">' +
@@ -226,9 +228,12 @@
     var notifyList = readJson(NOTIFY_KEY, []);
     var notified = Array.isArray(notifyList) && notifyList.indexOf(g.id) !== -1;
     var devLike = isDevLike(g);
-    var statusCls = 'status-' + (g.seller ? (g.status === 'paused' ? 'coming' : 'demo') : g.status);
+    var pausedSeller = g.seller && g.status === 'paused';
+    var statusCls = 'status-' + (g.seller ? (pausedSeller ? 'coming' : 'demo') : g.status);
     var actionHtml;
-    if (owned) {
+    if (pausedSeller) {
+      actionHtml = '<span class="state-note">فروش این بازی موقتاً متوقف شده است.</span>';
+    } else if (owned) {
       actionHtml = '<span class="owned-badge">در کتابخانه شماست</span> <button class="btn btn-light" type="button" data-download="' + esc(g.id) + '">دانلود</button>';
     } else if (devLike) {
       actionHtml = '<button class="btn btn-light" type="button" data-notify="' + esc(g.id) + '">' + (notified ? 'اطلاع می‌دهم ✓' : 'اطلاع بده وقتی منتشر شد') + '</button>' +
@@ -252,7 +257,7 @@
           '<p class="game-desc">' + esc(g.desc) + '</p>' +
           '<div class="buy-box">' +
             '<div class="buy-row"><span class="price">' + esc(priceLabel(g)) + '</span>' +
-              '<span class="price-note">' + (owned ? 'خریداری‌شده' : devLike ? 'رزرو/اطلاع‌رسانی' : 'پرداخت نمایشی · تحویل فوری') + '</span></div>' +
+              '<span class="price-note">' + (owned ? 'خریداری‌شده' : pausedSeller ? 'فروش متوقف' : devLike ? 'رزرو/اطلاع‌رسانی' : 'پرداخت نمایشی · تحویل فوری') + '</span></div>' +
             '<div class="buy-row" style="margin-top:10px">' + actionHtml + '</div>' +
             '<div class="buy-confirm" id="buy-confirm">' +
               '<p>مبلغ ' + esc(fmtPrice(g.price)) + ' از کیف پول نمایشی کم می‌شود و بازی به کتابخانه‌ات اضافه می‌شود. ادامه؟</p>' +
