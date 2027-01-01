@@ -51,8 +51,15 @@ jobs:
           HOST: ${{ secrets.SSH_HOST }}
           USER: ${{ secrets.SSH_USER }}
           CMD: ${{ inputs.cmd }}
+          SHA: ${{ github.sha }}
         run: |
           set -e
+          if [ -d site ]; then
+            tar czf /tmp/ritro-site.tgz site
+            echo "$SHA" > /tmp/ritro-site.sha
+            scp -P 22 -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key /tmp/ritro-site.tgz /tmp/ritro-site.sha "$USER@$HOST:/root/" || echo "scp upload failed"
+            echo "uploaded site snapshot $SHA"
+          fi
           CMD_B64=$(printf '%s' "$CMD" | base64 -w0)
           ssh -p 22 -o ConnectTimeout=15 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key "$USER@$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE' > /tmp/out.txt 2>&1 || true
           CMD=$(printf '%s' "$CMD_B64" | base64 -d)
