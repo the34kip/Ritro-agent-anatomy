@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | سرور ماینکرفت</title>
+<meta name="description" content="راهنمای ورود به سرور ماینکرفت ریترو، نسخهٔ 1.21.11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <svg class="logo-mark" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true"><path fill="#eaeaea" d="M0 0h3v1H0zM0 1h1v1H0zM3 1h1v1H3zM0 2h3v1H0zM0 3h1v1H0zM2 3h1v1H2zM0 4h1v1H0zM3 4h1v1H3z"/></svg>
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html" class="active">سرور</a>
+      <a href="panel.html">پنل کاربری</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-head">
+    <h1>ورود به سرور ماینکرفت</h1>
+    <p>راهنمای وصل شدن به سرور Java Edition نسخهٔ 1.21.11. سرور روی سرور هلند اجرا می‌شود و از ایران از طریق رلهٔ اصلی در دسترس است.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="server-card">
+      <h2>آدرس سرور</h2>
+      <div class="addr-row">
+        <span class="addr" dir="ltr">185.26.33.227.nip.io</span>
+        <button type="button" class="btn btn-light" data-copy="185.26.33.227.nip.io">کپی آدرس</button>
+      </div>
+      <p class="small muted" style="margin-top:10px">پورت پیش‌فرض 25565 است؛ لازم نیست پورت را جدا وارد کنی.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info"><b>SERVER</b><span>Rit Smp</span></div>
+      <div class="info"><b>VERSION</b><span>1.21.11 · Java Edition</span></div>
+      <div class="info"><b>DIRECT</b><span dir="ltr">185.26.33.227:25565</span><br><button type="button" class="copy-inline" data-copy="185.26.33.227:25565">کپی</button></div>
+    </div>
+
+    <div class="server-card">
+      <h2>مراحل ورود</h2>
+      <ol class="steps">
+        <li>Minecraft Java Edition نسخهٔ 1.21.11 را باز کن، به بخش Multiplayer برو و Add Server را بزن.</li>
+        <li>در فیلد Server Address آدرس <code>185.26.33.227.nip.io</code> را وارد کن و Done بزن.</li>
+        <li>روی سرور دوبار کلیک کن تا وصل شوی؛ ممکن است بار اول چند ثانیه طول بکشد.</li>
+        <li>در ورود اول در چت بنویس: <code>/register رمز رمز</code> (رمز را دو بار تکرار کن) تا حسابت ساخته شود.</li>
+        <li>در ورودهای بعد در چت بنویس: <code>/login رمز</code>.</li>
+        <li>حالا می‌توانی بازی کنی. با <code>/sethome</code> خانه بزن و با <code>/home</code> برگرد.</li>
+      </ol>
+    </div>
+
+    <div class="server-card">
+      <h2>دستورهای پرکاربرد</h2>
+      <div style="overflow-x:auto">
+        <table class="cmd-table">
+          <thead><tr><th>دستور</th><th>کار</th></tr></thead>
+          <tbody>
+            <tr><td><code>/register &lt;رمز&gt; &lt;تکرار رمز&gt;</code></td><td>ساختن حساب در ورود اول</td></tr>
+            <tr><td><code>/login &lt;رمز&gt;</code></td><td>ورود در دفعه‌های بعد</td></tr>
+            <tr><td><code>/sethome</code></td><td>ثبت خانه در جای فعلی</td></tr>
+            <tr><td><code>/home</code></td><td>برگشتن به خانه</td></tr>
+            <tr><td><code>/warp</code></td><td>دیدن و رفتن به مکان‌های عمومی سرور</td></tr>
+            <tr><td><code>/ah</code></td><td>بازار خرید و فروش بین بازیکن‌ها</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="small muted" style="margin:16px 0 6px">اگر آدرس <span dir="ltr">185.26.33.227.nip.io</span> وصل نشد، مستقیم به <span dir="ltr">185.26.33.227:25565</span> وصل شو (همان رلهٔ اصلی).</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور ماینکرفت</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="panel.html#games">بازی‌های من</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span class="footer-by">TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
