@@ -16,6 +16,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Commit logo binary
+        run: |
+          set -e
+          curl -fsSL https://raw.githubusercontent.com/the34kip/Ritro-agent-anatomy/main/tmp/pixelcat.b64.txt -o /tmp/pixelcat.b64
+          base64 -d /tmp/pixelcat.b64 > site/assets/brand/ritrohub-cat-pixel.png
+          ls -l site/assets/brand/ritrohub-cat-pixel.png
+          md5sum site/assets/brand/ritrohub-cat-pixel.png
+          git config user.email pally@ritrohub.ir; git config user.name pally
+          git add site/assets/brand/ritrohub-cat-pixel.png
+          git commit -m "brand: pixel cat logo from owner (real PNG, replaces placeholder text)"
+          git push origin HEAD:main
       - name: Setup SSH key
         env:
           KEY_RAW: ${{ secrets.SSH_PRIVATE_KEY }}
