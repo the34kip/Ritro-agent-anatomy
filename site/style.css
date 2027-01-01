@@ -131,9 +131,9 @@ p{margin:0}
 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
 .rail::-webkit-scrollbar{display:none}
 .rail .card{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start}
-.rail-btn{position:absolute;top:40%;width:34px;height:34px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;font-family:var(--pixel);font-size:17px;line-height:1;z-index:2}
+.rail-btn{position:absolute;top:40%;width:34px;height:34px;border:1px solid var(--ink);background:var(--card);color:var(--ink)cursor:pointer;font-family:var(--pixel);font-size:17px;line-height:1;z-index:2}
 .rail-btn:hover{background:var(--white)}
-.rail-prev{inset-inline-start:-10px}
+.rail-previnset-inline-start:-10px}
 .rail-next{inset-inline-end:-10px}
 
 /* banner */
@@ -184,7 +184,7 @@ p{margin:0}
 
 /* game detail page */
 .game-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start;margin-top:20px}
-.game-cover{border:1px solid var(--ink);background:var(--bg)}
+.game-covery;border:1px solid var(--ink);background:var(--bg)}
 .game-cover img{width:100%;aspect-ratio:2/3;object-fit:cover}
 .game-panel{border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:20px}
 .game-panel h1{font-size:28px;color:var(--ink)}
@@ -282,9 +282,9 @@ p{margin:0}
 @media (max-width:1000px){
   body{padding-left:0;padding-bottom:92px}
   .dock{left:10px;right:10px;bottom:12px;top:auto;transform:none}
-  .dock-list{flex-direction:row;justify-content:space-between;width:100%;padding:8px 6px;gap:4px}
+  .dock-list{flex-direction:row;justify-content:space-between;width:100%;padding:8px 6px;gap:3px}
   .dock-tile{flex:1 1 0;width:auto;min-width:0;height:56px;gap:4px}
-  .dock-label{display:block;font-size:11px;line-height:1.1;white-space:nowrap}
+  .dock-label{display:block;font-size:10px;line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
   .grid-4{grid-template-columns:repeat(3,1fr)}
   .rail .card{flex-basis:calc((100% - 28px)/3)}
   .steps-strip{grid-template-columns:1fr}
@@ -314,7 +314,7 @@ p{margin:0}
   .header-search input{width:100%}
   .mag-lead img{height:150px}
   .post{flex-direction:column}
-  .post-side{flex-direction:row;align-items:center}
+  .post-side{flex-direction:rov;align-items:center}
   .kv{grid-template-columns:1fr;gap:2px 0}
   .kv dt{margin-top:8px}
   .rail-btn{display:none}
