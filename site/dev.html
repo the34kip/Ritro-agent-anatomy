@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | پنل سازنده</title>
+<meta name="description" content="پنل سازنده ریترو: ثبت بازی، مدیریت قیمت و فروش، و مرحله‌های انتشار بازی ایندی">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <img class="logo-mark" src="assets/brand/ritrohub-cat.webp" width="30" height="30" alt="">
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="dev.html" class="active">پنل سازنده</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<aside class="dock" aria-label="منوی کناری">
+  <nav class="dock-list" aria-label="بخش‌ها">
+    <a class="dock-tile" href="index.html" title="خانه"><span class="dock-ico"><img class="px-icon" src="assets/icons/home.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">خانه</span></a>
+    <a class="dock-tile" href="games.html" title="بازی‌ها"><span class="dock-ico"><img class="px-icon" src="assets/icons/gamepad.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">بازی‌ها</span></a>
+    <a class="dock-tile" href="team.html" title="دنبال تیم"><span class="dock-ico"><img class="px-icon" src="assets/icons/users.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">دنبال تیم</span></a>
+    <a class="dock-tile" href="panel.html" title="پنل کاربری"><span class="dock-ico"><img class="px-icon" src="assets/icons/profile.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">پنل کاربری</span></a>
+  </nav>
+</aside>
+
+<main>
+  <section class="wrap page-head">
+    <span class="eyebrow">DEV PANEL</span>
+    <h1>پنل سازنده</h1>
+    <p>بازی‌ات را ثبت کن، قیمت و وضعیت فروشش را مدیریت کن و مرحله‌های انتشار را ببین؛ جای سازنده‌های ریترو.</p>
+  </section>
+
+  <section class="wrap section">
+    <p class="demo-note">این پنل نمونه با داده آزمایشی است؛ بازی‌هایی که اینجا ثبت می‌کنی در همین مرورگر (حافظهٔ محلی) ذخیره می‌شوند و همان لحظه در صفحهٔ بازی‌ها دیده می‌شوند.</p>
+
+    <div class="panel-card">
+      <h2>خلاصه</h2>
+      <div class="stat-grid" id="dev-stats"></div>
+    </div>
+
+    <div class="panel-card">
+      <h2>بازی‌های من</h2>
+      <div id="dev-list"></div>
+    </div>
+
+    <div class="panel-card" id="dev-new">
+      <h2>ثبت بازی جدید</h2>
+      <p class="form-intro">اطلاعات بازی را وارد کن تا در فهرست بازی‌ها و صفحهٔ خودش قرار بگیرد.</p>
+      <form id="dev-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>نام بازی</span><input type="text" name="title" required placeholder="مثلا برج آفتاب"></label>
+          <label class="field"><span>ژانر</span><select name="genre">
+            <option value="action">اکشن ماجراجویی</option>
+            <option value="puzzle">پازل</option>
+            <option value="narrative">ماجراجویی روایی</option>
+            <option value="platformer">پلتفرمر</option>
+            <option value="management">مدیریتی</option>
+            <option value="survival">بقا</option>
+            <option value="strategy">استراتژی</option>
+            <option value="shooter">شوتر</option>
+            <option value="sim">شبیه‌سازی</option>
+            <option value="adventure">ماجراجویی</option>
+          </select></label>
+          <label class="field"><span>قیمت (تومان)</span><input type="text" name="price" inputmode="numeric" placeholder="مثلا 89000"></label>
+          <label class="field"><span>نسخه</span><input type="text" name="version" placeholder="۱.۰"></label>
+          <label class="field"><span>حجم</span><input type="text" name="size" placeholder="مثلا ۴۸۰ مگابایت"></label>
+          <label class="field"><span>آدرس کاور (اختیاری)</span><input type="text" name="cover" dir="ltr" placeholder="assets/covers/cover-5.svg"></label>
+          <label class="field full"><span>توضیح کوتاه</span><textarea name="desc" required placeholder="بازی برای چه کسی است و چه چیزی دارد؟"></textarea></label>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-light" type="submit">ثبت بازی</button></div>
+        <p class="form-msg" id="dev-msg" role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel-card">
+      <h2>مرحله‌های انتشار</h2>
+      <div class="list-row"><span class="row-title">۱. ثبت اطلاعات بازی</span><span class="row-meta">همین صفحه؛ نام، ژانر، قیمت، توضیح</span></div>
+      <div class="list-row"><span class="row-title">۲. بارگذاری فایل بازی</span><span class="row-meta">به‌زودی؛ سرور دانلود هنوز وصل نشده</span></div>
+      <div class="list-row"><span class="row-title">۳. بازبینی و انتشار</span><span class="row-meta">بررسی لینک دانلود و محتوای بازی قبل از انتشار</span></div>
+      <div class="list-row"><span class="row-title">۴. فروش و مدیریت قیمت</span><span class="row-meta">از بخش «بازی‌های من»؛ توقف فروش و تغییر قیمت</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <div class="footer-by">TEKMOLOGIST</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="dev.html">پنل سازنده</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html#library">کتابخانه من</a>
+      <a href="dev.html#dev-new">ثبت بازی جدید</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span>TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SELL_KEY = 'ritro.seller.games.v1';
+  var GENRES = window.RITRO_GENRES || {};
+  var statsEl = document.getElementById('dev-stats');
+  var listEl = document.getElementById('dev-list');
+  if (!statsEl || !listEl) return;
+
+  function faNum(n) {
+    var digits = '0123456789', fa = '۰۱۲۳۴۵۶۷۸۹';
+    return String(n).replace(/[0-9]/g, function (c) { return fa[digits.indexOf(c)]; });
+  }
+  function fmtPrice(n) {
+    var s = String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
+    return faNum(s) + ' تومان';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function readList() {
+    try {
+      var v = JSON.parse(localStorage.getItem(SELL_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function saveList(list) {
+    try { localStorage.setItem(SELL_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function countSold() {
+    try {
+      var lib = JSON.parse(localStorage.getItem('ritro.library.v1') || '[]');
+      return Array.isArray(lib) ? lib.filter(function (x) { return x && x.seller; }).length : 0;
+    } catch (e) { return 0; }
+  }
+
+  function render() {
+    var mine = readList();
+    var active = mine.filter(function (x) { return x.status !== 'paused'; });
+    statsEl.innerHTML =
+      '<div class="stat"><b>GAMES</b><span>' + faNum(mine.length) + '</span></div>' +
+      '<div class="stat"><b>ON SALE</b><span>' + faNum(active.length) + '</span></div>' +
+      '<div class="stat"><b>SOLD</b><span>' + faNum(countSold()) + '</span></div>';
+    if (!mine.length) {
+      listEl.innerHTML = '<p class="form-note">هنوز بازی‌ای ثبت نکردی. فرم پایین را پر کن تا بازی‌ات در فهرست بازی‌ها ظاهر شود.</p>';
+      return;
+    }
+    listEl.innerHTML = mine.slice().reverse().map(function (x) {
+      var paused = x.status === 'paused';
+      return '<div class="list-row">' +
+        '<span class="row-title"><a href="game.html?id=' + encodeURIComponent(x.id) + '" style="color:inherit;border-bottom:1px solid currentColor">' + esc(x.title) + '</a>' +
+        ' <span class="row-meta">· ' + esc(GENRES[x.genre] || x.genre) + ' · ' + (paused ? 'فروش متوقف' : fmtPrice(x.price)) + '</span></span>' +
+        '<span class="row-meta">' +
+        '<button class="btn" type="button" data-dev-toggle="' + esc(x.id) + '" style="padding:2px 8px;font-size:11.5px">' + (paused ? 'فعال کردن فروش' : 'توقف فروش') + '</button> ' +
+        '<button class="btn" type="button" data-dev-price="' + esc(x.id) + '" style="padding:2px 8px;font-size:11.5px">تغییر قیمت</button> ' +
+        '<button class="btn" type="button" data-dev-delete="' + esc(x.id) + '" style="padding:2px 8px;font-size:11.5px">حذف</button>' +
+        '</span></div>';
+    }).join('');
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-dev-toggle]'), function (b) {
+      b.addEventListener('click', function () {
+        var list = readList();
+        list.forEach(function (x) { if (x.id === b.getAttribute('data-dev-toggle')) x.status = x.status === 'paused' ? 'active' : 'paused'; });
+        saveList(list); render();
+      });
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-dev-price]'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-dev-price');
+        var game = readList().filter(function (x) { return x.id === id; })[0];
+        if (!game) return;
+        var v = window.prompt('قیمت جدید به تومان:', game.price);
+        if (v == null) return;
+        var n = Number(String(v).replace(/[^\d]/g, ''));
+        if (!n || n < 0) return;
+        var list = readList();
+        list.forEach(function (x) { if (x.id === id) x.price = n; });
+        saveList(list); render();
+      });
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll('[data-dev-delete]'), function (b) {
+      b.addEventListener('click', function () {
+        saveList(readList().filter(function (x) { return x.id !== b.getAttribute('data-dev-delete'); }));
+        render();
+      });
+    });
+  }
+
+  var form = document.getElementById('dev-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = document.getElementById('dev-msg');
+      var title = form.elements.title.value.trim();
+      var genre = form.elements.genre.value;
+      var price = Number(String(form.elements.price.value).replace(/[^\d]/g, ''));
+      var desc = form.elements.desc.value.trim();
+      if (!title || !desc) {
+        if (msg) { msg.textContent = 'نام بازی و توضیح را کامل کن.'; msg.classList.add('is-visible'); }
+        return;
+      }
+      var list = readList();
+      list.push({
+        id: 's-' + Date.now().toString(36), title: title, genre: genre, status: 'active',
+        price: price || 0, desc: desc,
+        cover: form.elements.cover.value.trim() || 'assets/covers/cover-1.svg',
+        version: form.elements.version.value.trim() || '۱.۰',
+        size: form.elements.size.value.trim() || '—'
+      });
+      saveList(list);
+      form.reset();
+      render();
+      if (msg) { msg.textContent = 'بازی ثبت شد و در فهرست بازی‌ها و صفحهٔ بازی دیده می‌شود.'; msg.classList.add('is-visible'); }
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
