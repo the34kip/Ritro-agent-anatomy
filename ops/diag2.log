@@ -1,0 +1,51 @@
+$ 2027-01-01T20:01:51Z
+CMD: P='docker exec ritro1-db-1 psql -U ritro -d ritro_diag -At -F |'; $P -c "select id, kind, left(title,35), left(tags::text,90), left(source_site_url,70) from download_listings where source_site_name in ('Par30Games','P30Day','پارسیون') order by id limit 20" 2>&1; echo ==parts==; $P -c "select l.id, p->>'label', left(p->>'url',150), coalesce(p->>'crack','-') from download_listings l, jsonb_array_elements(l.download_parts::jsonb) p where l.source_site_name in ('Par30Games','P30Day') order by l.id limit 30" 2>&1
+---
+5|tool|پارسیون|["parsion", "client", "\u0641\u0627\u0631\u0633\u06cc \u0633\u0627\u0632"]|https://parsion.ir
+22|localization|فارسی ساز بازی دارک سولز ریمستر Dar|[]|https://www.p30day.ir/dark-souls-remastered-persian-subtitle-416279.ht
+598|game|Counter-Strike 2|["Action", "Free To Play"]|https://par30games.net/225236/download-counter-strike-2-steam-backup/
+599|game|Dota 2|["Action", "Strategy", "Free To Play"]|https://par30games.net/9616/download-dota-2-game-for-pc/
+600|game|Path of Exile 2|["Action", "Adventure", "Massively Multiplayer", "RPG", "Free To Play"]|https://par30games.net/294459/download-path-of-exile-2-for-pc/
+601|game|ROB RUN|["Action", "Massively Multiplayer", "RPG", "Simulation", "Free To Play", "Early Access"]|https://par30games.net/492908/download-rob-run-for-pc/
+602|game|Deadlock|["Action"]|https://par30games.net/100726/download-battlestar-galactica-deadlock-g
+603|game|War Thunder|["Action", "Massively Multiplayer", "Simulation", "Free To Play"]|https://par30games.net/68893/download-war-thunder-backup/
+604|game|Slay the Spire 2|["Indie", "Strategy", "Early Access"]|https://par30games.net/426275/download-slay-the-spire-2-for-pc/
+605|game|Tom Clancy's Rainbow Six Siege|["Action", "Free To Play"]|https://par30games.net/1403/download-rainbow-six-siege-for-pc/
+606|game|Marvel Rivals|["Action", "Adventure", "Casual", "Massively Multiplayer", "Racing", "RPG", "Strategy", "F|https://par30games.net/294470/download-marvel-rivals-for-pc/
+607|game|Dead by Daylight|["Action"]|https://par30games.net/135797/download-dead-by-daylight-epicgames-back
+608|game|Call of Duty®|["Action"]|https://www.p30day.ir/call-of-duty-mobile-android-%d8%af%d8%a7%d9%86%d
+609|game|Geometry Dash|["Action", "Indie"]|https://par30games.net/197649/geometry-dash-subzero/
+622|game|HELLDIVERS™ 2|["Action"]|https://www.p30day.ir/helldivers-2-pc-369213.html
+623|game|Warframe|["Action", "RPG", "Free To Play"]|https://par30games.net/196491/download-warframe-for-pc/
+624|game|Rust|["Action", "Adventure", "Indie", "Massively Multiplayer", "RPG"]|https://par30games.net/74554/download-rust-game-for-pc/
+==parts==
+22|پارت 1|https://dlb.thesuperboffers.com/users/nariman/SUB/Dark.Souls.Remasterd/PS4/Dark.Souls.Remastered-CUSA08692-Persian.Subtitle-v1.03-IraniSub-P30Day.ir.r|-
+22|پارت 2|https://dlb.thesuperboffers.com/users/nariman/SUB/Dark.Souls.Remasterd/PS4/Dark.Souls.Remastered-CUSA08495-Persian%2CSubtitle-v1.03-IraniSub-P30Day.ir|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (1) (1)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part01.rar?1739263269|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (2) (2)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part02.rar?888460150|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (3) (3)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part03.rar?2125572276|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (4) (4)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part04.rar?1071695645|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (5) (5)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part05.rar?784942883|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (6) (6)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part06.rar?1462585512|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (7) (7)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part07.rar?1389633819|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (8) (8)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part08.rar?1988643789|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (9) (9)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part09.rar?697756149|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (10)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part10.rar?1801263099|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (11)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part11.rar?1529453780|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (12)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part12.rar?1492281692|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (13)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part13.rar?1859521211|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (14)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part14.rar?1116686670|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (15)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part15.rar?1682208001|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (16)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part16.rar?1820087414|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (17)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part17.rar?1887851793|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (18)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part18.rar?487466707|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (19)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part19.rar?1320289575|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (20)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part20.rar?1625134678|-
+598|Par30Games: دانلود Steam Backup - November 17, 2026 (21)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Counter-Strike.2/Counter-Strike.2-Steam.Backup.20261117-Par30Game.part21.rar?748315648|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (1)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part01.rar?67257623|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (2)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part02.rar?230415962|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (3)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part03.rar?843785063|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (4)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part04.rar?254480783|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (5)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part05.rar?119859693|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (6)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part06.rar?1441487346|-
+599|Par30Games: دانلود Steam Backup - Update November 19 (7)|https://cdn-edge-4.pgupgame.com/dl24/game/pc/Dota.2/Dota.2-Steam.Backup.20261119-Par30Game.part07.rar?576073384|-
