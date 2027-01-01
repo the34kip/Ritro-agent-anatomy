@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RITRO | پنل کاربری</title>
-<meta name="description" content="پنل کاربری ریترو: پروفایل، بازی‌های من، درخواست‌ها و تنظیمات">
+<meta name="description" content="پنل کاربری ریترو: کتابخانه، فروش بازی، درخواست‌ها و تنظیمات">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-in">
     <a class="logo" href="index.html" aria-label="RITRO خانه">
-      <svg class="logo-mark" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true"><path fill="#eaeaea" d="M0 0h3v1H0zM0 1h1v1H0zM3 1h1v1H3zM0 2h3v1H0zM0 3h1v1H0zM2 3h1v1H2zM0 4h1v1H0zM3 4h1v1H3z"/></svg>
+      <img class="logo-mark" src="assets/brand/ritrohub-cat.webp" width="30" height="30" alt="">
       RITRO
     </a>
     <nav class="nav" aria-label="منوی اصلی">
       <a href="index.html">خانه</a>
       <a href="games.html">بازی‌ها</a>
       <a href="team.html">دنبال تیم</a>
-      <a href="server.html">سرور</a>
       <a href="panel.html" class="active">پنل کاربری</a>
     </nav>
     <form class="header-search" action="games.html" method="get" role="search">
@@ -35,10 +36,20 @@
   </div>
 </header>
 
+<aside class="dock" aria-label="منوی کناری">
+  <nav class="dock-list" aria-label="بخش‌ها">
+    <a class="dock-tile" href="index.html" title="خانه"><span class="dock-ico"><img class="px-icon" src="assets/icons/home.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">خانه</span></a>
+    <a class="dock-tile" href="games.html" title="بازی‌ها"><span class="dock-ico"><img class="px-icon" src="assets/icons/gamepad.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">بازی‌ها</span></a>
+    <a class="dock-tile" href="team.html" title="دنبال تیم"><span class="dock-ico"><img class="px-icon" src="assets/icons/users.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">دنبال تیم</span></a>
+    <a class="dock-tile is-active" href="panel.html" title="پنل کاربری"><span class="dock-ico"><img class="px-icon" src="assets/icons/profile.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">پنل کاربری</span></a>
+  </nav>
+</aside>
+
 <main>
   <section class="wrap page-head">
+    <span class="eyebrow">PANEL</span>
     <h1>پنل کاربری</h1>
-    <p>پروفایل، بازی‌های من، درخواست‌ها و تنظیمات؛ همه در یک جا.</p>
+    <p>کتابخانه‌ات، بازی‌هایی که برای فروش گذاشتی، درخواست‌ها و تنظیمات؛ همه در یک جا.</p>
   </section>
 
   <section class="wrap">
@@ -50,14 +61,15 @@
         </div>
         <nav class="side-nav" aria-label="بخش‌های پنل">
           <a class="side-link is-active" href="#profile" data-tab="profile">پروفایل</a>
-          <a class="side-link" href="#games" data-tab="games">بازی‌های من</a>
+          <a class="side-link" href="#library" data-tab="library">کتابخانه من</a>
+          <a class="side-link" href="#games" data-tab="games">بازی‌های من و فروش</a>
           <a class="side-link" href="#posts" data-tab="posts">درخواست‌های من</a>
           <a class="side-link" href="#settings" data-tab="settings">تنظیمات</a>
         </nav>
       </aside>
 
       <div>
-        <p class="demo-note">این صفحهٔ نمونه با داده آزمایشی است؛ هنوز به سرور وصل نیست و تغییرات ذخیره نمی‌شود.</p>
+        <p class="demo-note">این صفحهٔ نمونه با داده آزمایشی است؛ تغییرات فقط در همین مرورگر (حافظهٔ محلی) ذخیره می‌شود.</p>
 
         <section class="panel-section is-active" id="tab-profile">
           <div class="panel-card">
@@ -78,13 +90,48 @@
           </div>
         </section>
 
+        <section class="panel-section" id="tab-library">
+          <div class="panel-card">
+            <h2>کتابخانه من</h2>
+            <div class="stat-grid" id="library-stats"></div>
+            <div id="library-list"></div>
+            <p class="form-note">خریدها به‌صورت نمایشی ثبت می‌شوند و در همین مرورگر می‌مانند.</p>
+          </div>
+        </section>
+
         <section class="panel-section" id="tab-games">
           <div class="panel-card">
-            <h2>بازی‌های من</h2>
-            <div class="list-row"><span class="row-title">سایه‌های کاسپین</span><span class="row-meta">در حال ساخت · ۲.۴ هزار بازدید</span></div>
-            <div class="list-row"><span class="row-title">پیکسل‌راه</span><span class="row-meta">دمو · ۸۷۰ بازدید</span></div>
-            <div class="list-row"><span class="row-title">ربات کوچک</span><span class="row-meta">منتشر شده · ۱.۹ هزار بازدید</span></div>
-            <p class="form-note">فرم انتشار بازی هنوز ساخته نشده؛ در گام بعدی به بک‌اند وصل می‌شود.</p>
+            <h2>بازی‌های من و فروش</h2>
+            <div class="stat-grid" id="seller-stats"></div>
+            <div id="seller-list"></div>
+          </div>
+          <div class="panel-card" id="seller-form-card">
+            <h2>ثبت بازی برای فروش</h2>
+            <p class="form-intro">بازی‌ای که اینجا ثبت کنی در فهرست بازی‌ها و صفحهٔ بازی خودش دیده می‌شود؛ خریدش هم از همان صفحه انجام می‌شود.</p>
+            <form id="seller-form" novalidate>
+              <div class="form-grid">
+                <label class="field"><span>نام بازی</span><input type="text" name="title" required placeholder="مثلا برج آفتاب"></label>
+                <label class="field"><span>ژانر</span><select name="genre">
+                  <option value="action">اکشن ماجراجویی</option>
+                  <option value="puzzle">پازل</option>
+                  <option value="narrative">ماجراجویی روایی</option>
+                  <option value="platformer">پلتفرمر</option>
+                  <option value="management">مدیریتی</option>
+                  <option value="survival">بقا</option>
+                  <option value="strategy">استراتژی</option>
+                  <option value="shooter">شوتر</option>
+                  <option value="sim">شبیه‌سازی</option>
+                  <option value="adventure">ماجراجویی</option>
+                </select></label>
+                <label class="field"><span>قیمت (تومان)</span><input type="text" name="price" inputmode="numeric" placeholder="مثلا 89000"></label>
+                <label class="field"><span>نسخه</span><input type="text" name="version" placeholder="۱.۰"></label>
+                <label class="field"><span>حجم</span><input type="text" name="size" placeholder="مثلا ۴۸۰ مگابایت"></label>
+                <label class="field"><span>آدرس کاور (اختیاری)</span><input type="text" name="cover" dir="ltr" placeholder="assets/covers/cover-5.svg"></label>
+                <label class="field full"><span>توضیح کوتاه</span><textarea name="desc" required placeholder="بازی برای چه کسی است و چه چیزی دارد؟"></textarea></label>
+              </div>
+              <div style="margin-top:14px"><button class="btn btn-light" type="submit">ثبت برای فروش</button></div>
+              <p class="form-msg" id="seller-msg" role="status"></p>
+            </form>
           </div>
         </section>
 
@@ -93,7 +140,7 @@
             <h2>درخواست‌های من</h2>
             <div class="list-row"><span class="row-title">سایه‌های کاسپین — آرتیست</span><span class="row-meta">باز · ۲ روز پیش</span></div>
             <div class="list-row"><span class="row-title">ققنوس ۸۳ — موزیسین</span><span class="row-meta">باز · ۴ روز پیش</span></div>
-            <p class="form-note">برای ثبت درخواست جدید به صفحهٔ <a href="team.html#team-form" style="color:#eaeaea;border-bottom:1px solid #555">دنبال تیم</a> برو.</p>
+            <p class="form-note">برای ثبت درخواست جدید به صفحهٔ <a href="team.html#team-form" style="color:inherit;border-bottom:1px solid currentColor">دنبال تیم</a> برو.</p>
           </div>
         </section>
 
@@ -125,6 +172,7 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <div class="footer-logo">RITRO</div>
+      <div class="footer-by">TEKMOLOGIST</div>
       <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
     </div>
     <div class="footer-col">
@@ -132,22 +180,23 @@
       <a href="index.html">خانه</a>
       <a href="games.html">بازی‌ها</a>
       <a href="team.html">دنبال تیم</a>
-      <a href="server.html">سرور ماینکرفت</a>
+      <a href="panel.html">پنل کاربری</a>
     </div>
     <div class="footer-col">
       <h4>بازی‌سازها</h4>
-      <a href="panel.html">پنل کاربری</a>
-      <a href="panel.html#games">بازی‌های من</a>
+      <a href="panel.html#library">کتابخانه من</a>
+      <a href="panel.html#games">فروش بازی</a>
       <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
       <a href="panel.html#settings">تنظیمات</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
     <span>RITRO</span>
-    <span class="footer-by">TEKMOLOGIST</span>
+    <span>TEKMOLOGIST</span>
     <span>۱۴۰۵</span>
   </div>
 </footer>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
