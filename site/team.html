@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | دنبال تیم</title>
+<meta name="description" content="تختهٔ درخواست هم‌تیمی برای ساخت بازی‌های ایندی ایرانی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <svg class="logo-mark" viewBox="0 0 4 5" width="12" height="15" aria-hidden="true"><path fill="#eaeaea" d="M0 0h3v1H0zM0 1h1v1H0zM3 1h1v1H3zM0 2h3v1H0zM0 3h1v1H0zM2 3h1v1H2zM0 4h1v1H0zM3 4h1v1H3z"/></svg>
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html" class="active">دنبال تیم</a>
+      <a href="server.html">سرور</a>
+      <a href="panel.html">پنل کاربری</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap page-head">
+    <h1>دنبال تیم</h1>
+    <p>اینجا سازنده‌ها می‌نویسن چه نقشی برای ساخت بازی‌شون لازم دارن. اگر کاری بلدی، درخواست‌ها را ببین و مستقیم به خودشون پیام بده.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="filters">
+      <span class="filter-label">نقش</span>
+      <button type="button" class="chip is-active" data-filter-role="all">همه</button>
+      <button type="button" class="chip" data-filter-role="programmer">برنامه‌نویس</button>
+      <button type="button" class="chip" data-filter-role="artist">آرتیست</button>
+      <button type="button" class="chip" data-filter-role="musician">موزیسین</button>
+      <button type="button" class="chip" data-filter-role="designer">طراح بازی</button>
+      <button type="button" class="chip" data-filter-role="writer">نویسنده</button>
+    </div>
+    <p class="result-count" id="team-count">۷ درخواست</p>
+
+    <div id="team-posts">
+      <article class="post" data-role="artist">
+        <div class="post-main">
+          <h3>سایه‌های کاسپین</h3>
+          <p class="post-desc">برای طراحی کاراکتر و پس‌زمینه‌های پیکسلی شش مرحلهٔ اول دنبال آرتیست هستیم؛ سبک مرجع روی کاور بازی است.</p>
+          <div class="post-author">تیم کاسپین · ۲ روز پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">آرتیست</span><span class="post-status open">باز</span></div>
+      </article>
+      <article class="post" data-role="programmer">
+        <div class="post-main">
+          <h3>شب‌های تهران</h3>
+          <p class="post-desc">سیستم دیالوگ و ذخیرهٔ بازی در Godot. تجربهٔ قبلی لازم نیست، فقط حوصلهٔ تست داشته باشی.</p>
+          <div class="post-author">آرش · ۳ روز پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">برنامه‌نویس</span><span class="post-status open">باز</span></div>
+      </article>
+      <article class="post" data-role="musician">
+        <div class="post-main">
+          <h3>ققنوس ۸۳</h3>
+          <p class="post-desc">چند قطعهٔ سینث برای منو و سه مرحله. مشخصات دقیق و نمونهٔ صدا در گفت‌وگو.</p>
+          <div class="post-author">مهدی · ۴ روز پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">موزیسین</span><span class="post-status open">باز</span></div>
+      </article>
+      <article class="post" data-role="designer">
+        <div class="post-main">
+          <h3>پیکسل‌راه</h3>
+          <p class="post-desc">طراحی بیست مرحلهٔ اول با سختی پله‌ای؛ ابزار پیشنهادی Tiled است.</p>
+          <div class="post-author">نگار · ۵ روز پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">طراح بازی</span><span class="post-status open">باز</span></div>
+      </article>
+      <article class="post" data-role="writer">
+        <div class="post-main">
+          <h3>زاگرس</h3>
+          <p class="post-desc">داستان اصلی، متن مأموریت‌ها و نام مکان‌ها؛ لحن جدی و تاریخی.</p>
+          <div class="post-author">سهیل · ۱ هفته پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">نویسنده</span><span class="post-status open">باز</span></div>
+      </article>
+      <article class="post" data-role="artist">
+        <div class="post-main">
+          <h3>باغ پنهان</h3>
+          <p class="post-desc">انیمیشن آیدل و برداشت محصول؛ این درخواست پر شده.</p>
+          <div class="post-author">بیتا · ۱ هفته پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">آرتیست</span><span class="post-status closed">بسته</span></div>
+      </article>
+      <article class="post" data-role="programmer">
+        <div class="post-main">
+          <h3>جزیره مرجان</h3>
+          <p class="post-desc">بهینه‌سازی ذخیرهٔ سرور و همگام‌سازی بازیکن‌ها در مولتی‌پلیر.</p>
+          <div class="post-author">تیم مرجان · ۲ هفته پیش</div>
+        </div>
+        <div class="post-side"><span class="role-tag">برنامه‌نویس</span><span class="post-status open">باز</span></div>
+      </article>
+    </div>
+
+    <div class="form-card">
+      <h2>درخواست هم‌تیمی بذار</h2>
+      <p class="form-intro">این فرم نمایشی است و درخواست فقط در همین مرورگر (ذخیرهٔ محلی) نگه داشته می‌شود؛ هنوز به سرور وصل نیست.</p>
+      <form id="team-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>نام بازی</span><input type="text" name="game" required placeholder="مثلا سایه‌های کاسپین"></label>
+          <label class="field"><span>نقش مورد نیاز</span><select name="role"><option value="programmer">برنامه‌نویس</option><option value="artist">آرتیست</option><option value="musician">موزیسین</option><option value="designer">طراح بازی</option><option value="writer">نویسنده</option></select></label>
+          <label class="field full"><span>راه ارتباط (ایمیل یا آیدی تلگرام)</span><input type="text" name="contact" required placeholder="مثلا @username یا ایمیل"></label>
+          <label class="field full"><span>توضیح کوتاه</span><textarea name="text" required placeholder="چه کاری لازم داری و در چه حدی؟"></textarea></label>
+        </div>
+        <div style="margin-top:14px"><button class="btn btn-light" type="submit">ثبت درخواست</button></div>
+        <p class="form-note">درخواست بعد از ثبت بالای فهرست ظاهر می‌شود و با پاک کردن حافظهٔ مرورگر پاک می‌شود.</p>
+        <p class="form-msg" id="team-form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="server.html">سرور ماینکرفت</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html">پنل کاربری</a>
+      <a href="panel.html#games">بازی‌های من</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span class="footer-by">TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
