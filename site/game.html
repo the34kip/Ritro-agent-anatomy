@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITRO | صفحه بازی</title>
+<meta name="description" content="صفحهٔ بازی در ریترو؛ قیمت، وضعیت فروش، خرید و دانلود">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="RITRO خانه">
+      <img class="logo-mark" src="assets/brand/ritrohub-cat.webp" width="30" height="30" alt="">
+      RITRO
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="index.html">خانه</a>
+      <a href="games.html" class="active">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="panel.html">پنل کاربری</a>
+    </nav>
+    <form class="header-search" action="games.html" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجوی بازی" aria-label="جستجوی بازی">
+      <button type="submit" aria-label="جستجو">⌕</button>
+    </form>
+    <div class="lang" aria-label="زبان">
+      <span class="lang-item is-active">FA</span>
+      <span class="lang-item is-off" title="به زودی">EN</span>
+    </div>
+  </div>
+</header>
+
+<aside class="dock" aria-label="منوی کناری">
+  <nav class="dock-list" aria-label="بخش‌ها">
+    <a class="dock-tile" href="index.html" title="خانه"><span class="dock-ico"><img class="px-icon" src="assets/icons/home.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">خانه</span></a>
+    <a class="dock-tile is-active" href="games.html" title="بازی‌ها"><span class="dock-ico"><img class="px-icon" src="assets/icons/gamepad.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">بازی‌ها</span></a>
+    <a class="dock-tile" href="team.html" title="دنبال تیم"><span class="dock-ico"><img class="px-icon" src="assets/icons/users.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">دنبال تیم</span></a>
+    <a class="dock-tile" href="panel.html" title="پنل کاربری"><span class="dock-ico"><img class="px-icon" src="assets/icons/profile.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">پنل کاربری</span></a>
+  </nav>
+</aside>
+
+<main>
+  <section class="wrap" id="game-detail"></section>
+  <section class="wrap section">
+    <div class="sec-head">
+      <span class="sec-index">∷</span>
+      <h2>بازی‌های مشابه</h2>
+      <a class="sec-more" href="games.html">همه بازی‌ها</a>
+    </div>
+    <div class="grid grid-4" id="game-related"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">RITRO</div>
+      <div class="footer-by">TEKMOLOGIST</div>
+      <p>پلتفرم انتشار بازی‌های ایندی ایران و جایی که سازنده‌ها برای ساخت بازی هم‌تیمی پیدا می‌کنند.</p>
+    </div>
+    <div class="footer-col">
+      <h4>بخش‌ها</h4>
+      <a href="index.html">خانه</a>
+      <a href="games.html">بازی‌ها</a>
+      <a href="team.html">دنبال تیم</a>
+      <a href="panel.html">پنل کاربری</a>
+    </div>
+    <div class="footer-col">
+      <h4>بازی‌سازها</h4>
+      <a href="panel.html#library">کتابخانه من</a>
+      <a href="panel.html#games">فروش بازی</a>
+      <a href="team.html#team-form">ثبت درخواست هم‌تیمی</a>
+      <a href="panel.html#settings">تنظیمات</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>RITRO</span>
+    <span>TEKMOLOGIST</span>
+    <span>۱۴۰۵</span>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
