@@ -1,0 +1,71 @@
+name: crawlexec
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        required: true
+        default: "hostname"
+      out:
+        required: false
+        default: "crawl.log"
+permissions:
+  contents: write
+concurrency:
+  group: crawlexec
+  cancel-in-progress: false
+jobs:
+  exec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup SSH key
+        env:
+          KEY_RAW: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          python3 - <<'PY'
+          import base64, os, subprocess, sys
+          raw = (os.environ.get('KEY_RAW') or '').strip().strip('"').strip("'").strip('`')
+          raw = raw.replace('\r\n', '\n').replace('\r', '\n')
+          if '\\n' in raw and '\n' not in raw:
+              raw = raw.replace('\\n', '\n')
+          cands = []
+          if 'PRIVATE KEY' in raw:
+              cands.append((raw if raw.endswith('\n') else raw + '\n').encode())
+          body = ''.join(raw.split())
+          if body and 'PRIVATE KEY' not in body:
+              wrapped = '-----BEGIN OPENSSH PRIVATE KEY-----\n' + '\n'.join(body[i:i+70] for i in range(0, len(body), 70)) + '\n-----END OPENSSH PRIVATE KEY-----\n'
+              cands.append(wrapped.encode())
+          if 'PRIVATE KEY' not in body:
+              try:
+                  d = base64.b64decode(body, validate=True)
+                  if b'PRIVATE KEY' in d: cands.append(d)
+              except Exception: pass
+          p = os.path.expanduser('~/.ssh/main_key')
+          for d in cands:
+              open(p, 'wb').write(d)
+              os.chmod(p, 0o600)
+              if subprocess.run(['ssh-keygen', '-y', '-f', p], capture_output=True).returncode == 0:
+                  sys.exit(0)
+          sys.exit(1)
+          PY
+      - name: Run command
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          CMD: ${{ inputs.cmd }}
+          OUT: ${{ inputs.out }}
+        run: |
+          set -e
+          CMD_B64=$(printf '%s' "$CMD" | base64 -w0)
+          timeout 300 ssh -p 22 -o ConnectTimeout=15 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -o LogLevel=ERROR -i ~/.ssh/main_key "$USER@$HOST" "CMD_B64='$CMD_B64' bash -s" <<'REMOTE' > /tmp/out.txt 2>&1 || echo "ssh rc=$?"
+          CMD=$(printf '%s' "$CMD_B64" | base64 -d)
+          bash -lc "$CMD"
+          REMOTE
+          mkdir -p ops; { echo "$ $(date -u +%FT%TZ)"; echo "CMD: $CMD"; echo '---'; tail -600 /tmp/out.txt; } > "ops/$OUT" || true
+          git config user.email pally@ritrohub.ir; git config user.name pally
+          git add "ops/$OUT" && git commit -m "ops: $OUT" || true
+          timeout 30 git push -f origin HEAD:ops-crawl || true
+          tail -60 /tmp/out.txt
