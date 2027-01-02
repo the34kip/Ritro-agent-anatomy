@@ -27,3 +27,9 @@ window.RITRO_STATUS = {released:'منتشر شده', dev:'در حال ساخت',
 
 /* footer: add the about page link on every page */
 (function(){try{var c=document.querySelector('.footer-col');if(!c||c.querySelector('a[href="about.html"]'))return;var a=document.createElement('a');a.href='about.html';a.textContent='دربارهٔ ریترو';c.appendChild(a);}catch(e){}})();
+
+/* footer: link the publication rules page on every page */
+(function(){try{var cs=document.querySelectorAll('.footer-col');if(!cs.length)return;var c=cs[cs.length-1];if(c.querySelector('a[href="rules.html"]'))return;var a=document.createElement('a');a.href='rules.html';a.textContent='قوانین انتشار';var h=c.querySelector('h4');if(h&&h.nextSibling)c.insertBefore(a,h.nextSibling);else c.appendChild(a);}catch(e){}})();
+
+/* game page: show the confirmation message after a purchase is confirmed (app.js expects #buy-done inside .buy-box) */
+(function(){try{var D=document.getElementById('game-detail');if(!D)return;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-buy-confirm]'):null;if(!b)return;setTimeout(function(){try{var box=D.querySelector('.buy-box');if(!box)return;var old=document.getElementById('buy-done');if(old&&old.textContent&&old.textContent.replace(/\s+/g,' ').trim()){old.classList.add('is-visible');return;}if(old&&old.parentNode)old.parentNode.removeChild(old);var p=document.createElement('p');p.className='form-msg is-visible';p.id='buy-done';p.setAttribute('role','status');p.innerHTML='خرید ثبت شد و بازی در کتابخانه‌ات قرار گرفت. <a href="panel.html#library" style="border-bottom:1px solid currentColor">رفتن به کتابخانه</a>';box.appendChild(p);}catch(e){}},0);});}catch(e){}})();
