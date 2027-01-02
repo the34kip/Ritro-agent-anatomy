@@ -15,3 +15,6 @@ window.RITRO_GAMES = [
 ];
 window.RITRO_GENRES = {action:'اکشن ماجراجویی', puzzle:'پازل', narrative:'ماجراجویی روایی', platformer:'پلتفرمر', management:'مدیریتی', survival:'بقا', strategy:'استراتژی', shooter:'شوتر', sim:'شبیه‌سازی', adventure:'ماجراجویی'};
 window.RITRO_STATUS = {released:'منتشر شده', dev:'در حال ساخت', demo:'دمو', coming:'به‌زودی', selling:'در حال فروش'};
+
+/* dock: ensure the creator-panel tile is present on every page */
+(function(){try{var l=document.querySelector('.dock-list');if(!l||l.querySelector('a[href="dev.html"]'))return;var a=document.createElement('a');a.className='dock-tile'+(/dev\.html$/.test(location.pathname)?' is-active':'');a.href='dev.html';a.title='پنل سازنده';a.innerHTML='<span class="dock-ico"><img class="px-icon" src="assets/icons/settings.png" width="20" height="20" alt="" aria-hidden="true"></span><span class="dock-label">پنل سازنده</span>';l.appendChild(a);}catch(e){}})();
